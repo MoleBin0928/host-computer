@@ -1,0 +1,5 @@
+{
+  "mode": "串口",
+  "baud_rate": "115200",
+  "can_rate": "500 kbit/s"
+}

@@ -1,0 +1,654 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1040</width>
+        <height>660</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>800</width>
+        <height>540</height>
+      </size>
+    </property>
+    <property name="windowTitle">
+      <string>STM32 电源监控上位机</string>
+    </property>
+    <property name="styleSheet">
+      <string>QWidget { font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; font-size: 14px; color: #213b49; }
+QWidget#centralWidget { background: #f2f5f7; }
+QFrame#header { background: #173b49; border-radius: 8px; }
+QLabel#titleLabel { color: white; font-size: 22px; font-weight: bold; }
+QLabel#stateLabel { color: #e0eee9; padding: 4px 10px; background: #315762; border-radius: 4px; }
+QGroupBox { background: white; border: 1px solid #cbd8df; border-radius: 6px; margin-top: 10px; padding: 13px 5px 4px; font-weight: bold; }
+QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 4px; }
+QComboBox, QLineEdit { background: white; border: 1px solid #bfcfd8; border-radius: 4px; padding: 4px 7px; min-height: 22px; }
+QPushButton { border: 1px solid #bfcfd8; border-radius: 4px; padding: 6px; }
+QPushButton:disabled { color: #687984; background: #eef2f4; }
+QLabel[metric="true"] { font-size: 22px; font-weight: bold; color: #126960; }
+QFrame[card="true"] { border: 1px solid #cbd8df; background: white; border-radius: 6px; }
+QTabWidget::pane { border: 1px solid #cbd8df; background: white; }
+QTabBar::tab { padding: 8px 16px; }
+QTabBar::tab:selected { background: white; color: #126960; }
+QHeaderView::section { background: #eff4f6; border: 0; padding: 6px; }</string>
+    </property>
+    <widget class="QWidget" name="centralWidget">
+      <layout class="QVBoxLayout" name="mainLayout">
+        <property name="spacing">
+          <number>12</number>
+        </property>
+        <property name="leftMargin">
+          <number>16</number>
+        </property>
+        <property name="topMargin">
+          <number>16</number>
+        </property>
+        <property name="rightMargin">
+          <number>16</number>
+        </property>
+        <property name="bottomMargin">
+          <number>16</number>
+        </property>
+        <item>
+          <widget class="QFrame" name="header">
+            <layout class="QHBoxLayout" name="headerLayout">
+              <property name="leftMargin">
+                <number>14</number>
+              </property>
+              <property name="topMargin">
+                <number>14</number>
+              </property>
+              <property name="rightMargin">
+                <number>14</number>
+              </property>
+              <property name="bottomMargin">
+                <number>14</number>
+              </property>
+              <item>
+                <widget class="QLabel" name="titleLabel">
+                  <property name="text">
+                    <string>STM32 电源监控上位机</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="stateLabel">
+                  <property name="sizePolicy">
+                    <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                    </sizepolicy>
+                  </property>
+                  <property name="text">
+                    <string>设备未连接</string>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <layout class="QHBoxLayout" name="bodyLayout">
+            <item>
+              <widget class="QWidget" name="sidePanel">
+                <property name="minimumSize">
+                  <size>
+                    <width>224</width>
+                    <height>0</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>270</width>
+                    <height>16777215</height>
+                  </size>
+                </property>
+                <layout class="QVBoxLayout" name="sideLayout">
+                  <property name="leftMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                    <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                    <number>0</number>
+                  </property>
+                  <item>
+                    <widget class="QGroupBox" name="connectionGroup">
+                      <property name="title">
+                        <string>设备连接</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="connectionGroupLayout">
+                        <item>
+                          <widget class="QLabel" name="modeLabel">
+                            <property name="text">
+                              <string>通信方式</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QComboBox" name="modeCombo">
+                            <item>
+                              <property name="text">
+                                <string>串口</string>
+                              </property>
+                            </item>
+                            <item>
+                              <property name="text">
+                                <string>CAN</string>
+                              </property>
+                            </item>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QStackedWidget" name="connectionPages">
+                            <widget class="QWidget" name="serialPage">
+                              <layout class="QFormLayout" name="serialFields">
+                                <property name="leftMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>0</number>
+                                </property>
+                                <item row="0" column="0">
+                                  <widget class="QLabel" name="serialFieldsLabel0">
+                                    <property name="text">
+                                      <string>端口</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="0" column="1">
+                                  <widget class="QLineEdit" name="portEdit">
+                                    <property name="placeholderText">
+                                      <string>例如 COM3</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="1" column="0">
+                                  <widget class="QLabel" name="serialFieldsLabel1">
+                                    <property name="text">
+                                      <string>波特率</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="1" column="1">
+                                  <widget class="QComboBox" name="baudCombo">
+                                    <item>
+                                      <property name="text">
+                                        <string>9600</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>19200</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>38400</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>57600</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>115200</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>230400</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>460800</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>921600</string>
+                                      </property>
+                                    </item>
+                                  </widget>
+                                </item>
+                                <item row="2" column="0">
+                                  <widget class="QLabel" name="serialFieldsLabel2">
+                                    <property name="text">
+                                      <string>数据位</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="2" column="1">
+                                  <widget class="QComboBox" name="dataBitsCombo">
+                                    <item>
+                                      <property name="text">
+                                        <string>8</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>7</string>
+                                      </property>
+                                    </item>
+                                  </widget>
+                                </item>
+                                <item row="3" column="0">
+                                  <widget class="QLabel" name="serialFieldsLabel3">
+                                    <property name="text">
+                                      <string>校验位</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="3" column="1">
+                                  <widget class="QComboBox" name="parityCombo">
+                                    <item>
+                                      <property name="text">
+                                        <string>无</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>奇</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>偶</string>
+                                      </property>
+                                    </item>
+                                  </widget>
+                                </item>
+                                <item row="4" column="0">
+                                  <widget class="QLabel" name="serialFieldsLabel4">
+                                    <property name="text">
+                                      <string>停止位</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="4" column="1">
+                                  <widget class="QComboBox" name="stopBitsCombo">
+                                    <item>
+                                      <property name="text">
+                                        <string>1</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>2</string>
+                                      </property>
+                                    </item>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                            <widget class="QWidget" name="canPage">
+                              <layout class="QFormLayout" name="canFields">
+                                <property name="leftMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>0</number>
+                                </property>
+                                <item row="0" column="0">
+                                  <widget class="QLabel" name="canFieldsLabel0">
+                                    <property name="text">
+                                      <string>通道</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="0" column="1">
+                                  <widget class="QComboBox" name="canChannelCombo">
+                                    <item>
+                                      <property name="text">
+                                        <string>CAN 1</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>CAN 2</string>
+                                      </property>
+                                    </item>
+                                  </widget>
+                                </item>
+                                <item row="1" column="0">
+                                  <widget class="QLabel" name="canFieldsLabel1">
+                                    <property name="text">
+                                      <string>速率</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="1" column="1">
+                                  <widget class="QComboBox" name="canRateCombo">
+                                    <item>
+                                      <property name="text">
+                                        <string>125 kbit/s</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>250 kbit/s</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>500 kbit/s</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>1 Mbit/s</string>
+                                      </property>
+                                    </item>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QPushButton" name="connectButton">
+                            <property name="enabled">
+                              <bool>false</bool>
+                            </property>
+                            <property name="toolTip">
+                              <string>通信模块预留</string>
+                            </property>
+                            <property name="text">
+                              <string>连接设备</string>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QGroupBox" name="samplingGroup">
+                      <property name="title">
+                        <string>数据采集</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="samplingGroupLayout">
+                        <item>
+                          <widget class="QPushButton" name="startButton">
+                            <property name="enabled">
+                              <bool>false</bool>
+                            </property>
+                            <property name="toolTip">
+                              <string>连接设备后使用</string>
+                            </property>
+                            <property name="text">
+                              <string>开始采集</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QPushButton" name="saveButton">
+                            <property name="enabled">
+                              <bool>false</bool>
+                            </property>
+                            <property name="toolTip">
+                              <string>采集数据后使用</string>
+                            </property>
+                            <property name="text">
+                              <string>保存数据</string>
+                            </property>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                  <item>
+                    <spacer name="sidebarSpace">
+                      <property name="orientation">
+                        <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint">
+                        <size>
+                          <width>20</width>
+                          <height>10</height>
+                        </size>
+                      </property>
+                    </spacer>
+                  </item>
+                </layout>
+              </widget>
+            </item>
+            <item>
+              <layout class="QVBoxLayout" name="monitorLayout">
+                <item>
+                  <layout class="QHBoxLayout" name="metricsLayout">
+                    <item>
+                      <widget class="QFrame" name="vinCard">
+                        <property name="card" stdset="0">
+                          <bool>true</bool>
+                        </property>
+                        <layout class="QVBoxLayout" name="vinCardLayout">
+                          <item>
+                            <widget class="QLabel" name="vinName">
+                              <property name="text">
+                                <string>输入电压</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="vinValue">
+                              <property name="metric" stdset="0">
+                                <bool>true</bool>
+                              </property>
+                              <property name="text">
+                                <string>— V</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="voutCard">
+                        <property name="card" stdset="0">
+                          <bool>true</bool>
+                        </property>
+                        <layout class="QVBoxLayout" name="voutCardLayout">
+                          <item>
+                            <widget class="QLabel" name="voutName">
+                              <property name="text">
+                                <string>输出电压</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="voutValue">
+                              <property name="metric" stdset="0">
+                                <bool>true</bool>
+                              </property>
+                              <property name="text">
+                                <string>— V</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="ioutCard">
+                        <property name="card" stdset="0">
+                          <bool>true</bool>
+                        </property>
+                        <layout class="QVBoxLayout" name="ioutCardLayout">
+                          <item>
+                            <widget class="QLabel" name="ioutName">
+                              <property name="text">
+                                <string>输出电流</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="ioutValue">
+                              <property name="metric" stdset="0">
+                                <bool>true</bool>
+                              </property>
+                              <property name="text">
+                                <string>— A</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="poutCard">
+                        <property name="card" stdset="0">
+                          <bool>true</bool>
+                        </property>
+                        <layout class="QVBoxLayout" name="poutCardLayout">
+                          <item>
+                            <widget class="QLabel" name="poutName">
+                              <property name="text">
+                                <string>输出功率</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="poutValue">
+                              <property name="metric" stdset="0">
+                                <bool>true</bool>
+                              </property>
+                              <property name="text">
+                                <string>— W</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                  </layout>
+                </item>
+                <item>
+                  <widget class="QTabWidget" name="monitorTabs">
+                    <widget class="QWidget" name="wavePage">
+                      <attribute name="title">
+                        <string>实时波形</string>
+                      </attribute>
+                      <layout class="QVBoxLayout" name="waveLayout">
+                        <item>
+                          <layout class="QHBoxLayout" name="waveToolsLayout">
+                            <item>
+                              <widget class="QLabel" name="waveHelp">
+                                <property name="text">
+                                  <string>滚轮缩放 · 拖动平移</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="zoomInButton">
+                                <property name="text">
+                                  <string>放大</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="zoomOutButton">
+                                <property name="text">
+                                  <string>缩小</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="followButton">
+                                <property name="text">
+                                  <string>跟随最新</string>
+                                </property>
+                                <property name="checkable">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="checked">
+                                  <bool>true</bool>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                        <item>
+                          <widget class="WaveformWidget" name="waveform" />
+                        </item>
+                      </layout>
+                    </widget>
+                    <widget class="QWidget" name="framesPage">
+                      <attribute name="title">
+                        <string>通信记录</string>
+                      </attribute>
+                      <layout class="QVBoxLayout" name="frameLayout">
+                        <item>
+                          <widget class="QTableWidget" name="frameTable">
+                            <property name="editTriggers">
+                              <set>QAbstractItemView::NoEditTriggers</set>
+                            </property>
+                            <attribute name="horizontalHeaderStretchLastSection">
+                              <bool>true</bool>
+                            </attribute>
+                            <column>
+                              <property name="text">
+                                <string>时间</string>
+                              </property>
+                            </column>
+                            <column>
+                              <property name="text">
+                                <string>方向</string>
+                              </property>
+                            </column>
+                            <column>
+                              <property name="text">
+                                <string>通道</string>
+                              </property>
+                            </column>
+                            <column>
+                              <property name="text">
+                                <string>数据（HEX）</string>
+                              </property>
+                            </column>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </widget>
+                </item>
+              </layout>
+            </item>
+          </layout>
+        </item>
+      </layout>
+    </widget>
+  </widget>
+  <customwidgets>
+    <customwidget>
+      <class>WaveformWidget</class>
+      <extends>QWidget</extends>
+      <header>widgets.waveform</header>
+    </customwidget>
+  </customwidgets>
+  <resources />
+  <connections />
+</ui>
